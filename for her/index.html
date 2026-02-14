@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Alisha ❤️</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #ffffff;
+  color: #1a1a1a;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 2rem;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  opacity: 0;
+}
+
+.page.active {
+  display: flex;
+  animation: fadeIn 1.5s ease-in-out forwards;
+}
+
+.page.fade-out {
+  animation: fadeOut 1s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.content-wrapper {
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: #000000;
+  font-weight: 600;
+}
+
+h2 {
+  font-size: 1.8rem;
+  margin-bottom: 2rem;
+  color: #333333;
+  font-weight: 400;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  color: #555555;
+  margin-bottom: 2rem;
+}
+
+.photo-frame {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto 2.5rem;
+  background: #f5f5f5;
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e0e0e0;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  display: block;
+}
+
+.photo-placeholder {
+  width: 100%;
+  aspect-ratio: 4/3;
+  background: #e8e8e8;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  font-size: 0.9rem;
+}
+
+.btn {
+  padding: 0.7rem 1.8rem;
+  font-size: 1.5rem;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+  opacity: 0;
+  animation: buttonFadeIn 0.8s ease-in-out 1.8s forwards;
+  margin-top: 4rem;
+}
+
+@keyframes buttonFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.btn:hover {
+  transform: translateY(-2px) scale(1.2);
+}
+
+.btn:active {
+  transform: translateY(0) scale(1);
+}
+
+.question-buttons {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+.question-buttons .btn {
+  animation: buttonFadeIn 0.8s ease-in-out 1.8s forwards;
+  background: #000000;
+  color: white;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  font-size: 1.1rem;
+}
+
+.question-buttons .btn:hover {
+  background: #1a1a1a;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  transform: translateY(-2px) scale(1);
+  color: white;
+}
+
+.btn-yes {
+  animation: buttonFadeIn 0.8s ease-in-out 1.8s forwards, yesButtonPulse 2s ease-in-out 3s infinite !important;
+  background: #000000 !important;
+}
+
+@keyframes yesButtonPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  }
+  50% {
+    transform: scale(1.08);
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.4);
+  }
+}
+
+.runaway-container-fullscreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.runaway-container-fullscreen .btn-runaway {
+  pointer-events: all;
+  background: #000000 !important;
+  color: white !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2) !important;
+  font-size: 1.1rem !important;
+  padding: 0.7rem 1.8rem !important;
+}
+
+.runaway-container-fullscreen .btn-runaway:hover {
+  background: #1a1a1a !important;
+}
+
+.btn-runaway {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.overlay.active {
+  display: flex;
+  opacity: 1;
+}
+
+.card {
+  background: #ffffff;
+  padding: 3rem 2rem;
+  border-radius: 20px;
+  max-width: 500px;
+  width: 90%;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  border: 1px solid #e0e0e0;
+}
+
+.card-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: transparent;
+  border: none;
+  color: #666;
+  font-size: 1.5rem;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+
+.card-close:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: #000;
+}
+
+.card h2 {
+  margin-bottom: 1rem;
+  font-size: 2rem;
+  color: #000;
+}
+
+.card p {
+  font-size: 1rem;
+  color: #555;
+  margin-top: 0.5rem;
+}
+
+#confettiCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 999;
+}
+
+.btn-more {
+  margin-top: 1.5rem;
+  animation: buttonFadeIn 0.8s ease-in-out 0s forwards, pulse 2s ease-in-out 2s infinite;
+  background: #000000 !important;
+  color: white !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2) !important;
+  font-size: 1rem !important;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.gift-container {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin: 0 auto 3rem;
+  cursor: pointer;
+}
+
+.gift-box {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
+  height: 120px;
+  background: #000000;
+  border: 3px solid #333;
+  transition: all 0.3s ease;
+}
+
+.gift-box::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 100%;
+  background: #666;
+}
+
+.gift-box::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 20px;
+  background: #666;
+}
+
+.gift-lid {
+  position: absolute;
+  bottom: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 170px;
+  height: 40px;
+  background: #1a1a1a;
+  border: 3px solid #333;
+  transform-origin: bottom center;
+  transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.gift-lid::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 20px;
+  background: #666;
+  border-radius: 10px 10px 0 0;
+}
+
+.gift-lid::after {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 30px;
+  background: #666;
+}
+
+.gift-container.opened .gift-lid {
+  transform: translateX(-50%) rotateX(-100deg) translateY(-50px);
+  opacity: 0.3;
+}
+
+.gift-container.opened .gift-box {
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(-50%) rotate(0deg); }
+  25% { transform: translateX(-50%) rotate(-5deg); }
+  75% { transform: translateX(-50%) rotate(5deg); }
+}
+
+.gift-hearts {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1000;
+}
+
+.gift-container.opened .gift-hearts {
+  opacity: 1;
+}
+
+.gift-heart {
+  position: absolute;
+  font-size: 24px;
+  animation: burstOut 3s ease-out forwards;
+  top: 50%;
+  left: 50%;
+}
+
+@keyframes burstOut {
+  0% {
+    top: 50%;
+    left: 50%;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0) rotate(0deg);
+  }
+  10% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+  35% {
+    top: 30%;
+    left: 50%;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(var(--rotate, 20deg));
+  }
+  100% {
+    top: 30%;
+    left: 50%;
+    opacity: 0;
+    transform: translate(calc(-50% + var(--burst-x)), calc(-50% + var(--burst-y))) scale(1.2) rotate(var(--rotate-end, 360deg));
+  }
+}
+
+.reset-btn {
+  position: fixed;
+  top: 1.5rem;
+  left: 1.5rem;
+  width: 45px;
+  height: 45px;
+  background: #000000;
+  border: 2px solid #000000;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  z-index: 100;
+}
+
+.reset-btn:hover {
+  background: #1a1a1a;
+  border-color: #1a1a1a;
+  transform: rotate(-180deg) scale(1.1);
+}
+
+.reset-btn svg {
+  width: 22px;
+  height: 22px;
+  stroke: #ffffff;
+}
+
+.btn-back {
+  margin-top: 1.5rem;
+  padding: 0.8rem 2rem;
+  font-size: 1rem;
+  background: transparent;
+  border: 2px solid #666;
+  color: #666;
+}
+
+.btn-back:hover {
+  border-color: #000;
+  color: #000;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+@media (max-width: 600px) {
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.5rem; }
+  .photo-frame { max-width: 320px; }
+  .question-buttons { flex-direction: column; align-items: center; }
+  .reset-btn {
+    top: 1rem;
+    left: 1rem;
+    width: 40px;
+    height: 40px;
+  }
+  .reset-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+</style>
+</head>
+<body>
+
+<button class="reset-btn" onclick="resetToStart()" title="Start over">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
+    <path d="M21 3v5h-5"/>
+    <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/>
+    <path d="M3 21v-5h5"/>
+  </svg>
+</button>
+
+<canvas id="confettiCanvas"></canvas>
+
+<div class="page active" id="page0">
+  <div class="content-wrapper">
+    <div class="gift-container" id="giftBox" onclick="openGift()">
+      <div class="gift-hearts" id="giftHearts"></div>
+      <div class="gift-lid"></div>
+      <div class="gift-box"></div>
+    </div>
+    <p style="font-size: 0.9rem; color: #666; margin-top: 1rem;">Click the gift to open</p>
+  </div>
+</div>
+
+<div class="page" id="page0b">
+  <div class="content-wrapper">
+    <h1>Hey buddy 👋</h1>
+    <h2>I made something for you</h2>
+    <button class="btn" onclick="nextPage()">🧡</button>
+  </div>
+</div>
+
+<div class="page" id="page1">
+  <div class="content-wrapper">
+    <div class="photo-frame">
+      <img src="assets/p1.jpg" alt="Page 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="photo-placeholder" style="display: none;">Add /assets/p1.jpg</div>
+    </div>
+    <h1>Hi I'm Eric</h1>
+    <button class="btn" onclick="nextPage()">🧡</button>
+  </div>
+</div>
+
+<div class="page" id="page2">
+  <div class="content-wrapper">
+    <div class="photo-frame">
+      <img src="assets/p2.jpg" alt="Page 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="photo-placeholder" style="display: none;">Add /assets/p2.jpg</div>
+    </div>
+    <h1>I wanna tell you something</h1>
+    <button class="btn" onclick="nextPage()">🧡</button>
+  </div>
+</div>
+
+<div class="page" id="page3">
+  <div class="content-wrapper">
+    <div class="photo-frame">
+      <img src="assets/p3.jpg" alt="Page 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="photo-placeholder" style="display: none;">Add /assets/p3.jpg</div>
+    </div>
+    <h1>I think</h1>
+    <button class="btn" onclick="nextPage()">🧡</button>
+  </div>
+</div>
+
+<div class="page" id="page4">
+  <div class="content-wrapper">
+    <div class="photo-frame">
+      <img src="assets/p4.jpg" alt="Page 4" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="photo-placeholder" style="display: none;">Add /assets/p4.jpg</div>
+    </div>
+    <h1>I like you</h1>
+    <button class="btn" onclick="nextPage()">🧡</button>
+  </div>
+</div>
+
+<div class="page" id="page5">
+  <div class="content-wrapper">
+    <div class="photo-frame">
+      <img src="assets/p5.jpg" alt="Page 5" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="photo-placeholder" style="display: none;">Add /assets/p5.jpg</div>
+    </div>
+    <h1>like alot</h1>
+    <button class="btn" onclick="nextPage()">🧡</button>
+  </div>
+</div>
+
+<div class="page" id="page6">
+  <div class="content-wrapper">
+    <div class="photo-frame">
+      <img src="assets/p6.jpg" alt="Page 6" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="photo-placeholder" style="display: none;">Add /assets/p6.jpg</div>
+    </div>
+    <h1>idk maybe bc</h1>
+    <button class="btn" onclick="nextPage()">🧡</button>
+  </div>
+</div>
+
+<div class="page" id="page7">
+  <div class="content-wrapper">
+    <div class="photo-frame">
+      <img src="assets/p7.jpg" alt="Page 7" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="photo-placeholder" style="display: none;">Add /assets/p7.jpg</div>
+    </div>
+    <h1>you got the big eyes small face</h1>
+    <button class="btn" onclick="nextPage()">🧡</button>
+  </div>
+</div>
+
+<div class="page" id="page8">
+  <div class="content-wrapper">
+    <div class="photo-frame">
+      <img src="assets/p8.jpg" alt="Page 8" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="photo-placeholder" style="display: none;">Add /assets/p8.jpg</div>
+    </div>
+    <h1>or bc of how hot your back is</h1>
+    <button class="btn" onclick="nextPage()">🧡</button>
+  </div>
+</div>
+
+<div class="page" id="page9">
+  <div class="content-wrapper">
+    <div class="photo-frame">
+      <img src="assets/p9.jpg" alt="Page 9" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="photo-placeholder" style="display: none;">Add /assets/p9.jpg</div>
+    </div>
+    <h1>But i think more than that</h1>
+    <button class="btn" onclick="nextPage()">🧡</button>
+  </div>
+</div>
+
+<div class="page" id="page10">
+  <div class="content-wrapper">
+    <div class="photo-frame">
+      <img src="assets/p10.jpg" alt="Page 10" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="photo-placeholder" style="display: none;">Add /assets/p10.jpg</div>
+    </div>
+    <h1>Talking to you makes my day, and it feels like somewhere I can actually relax and be completely myself.</h1>
+    <button class="btn" onclick="nextPage()">🧡</button>
+  </div>
+</div>
+
+<div class="page" id="page11">
+  <div class="content-wrapper">
+    <div class="photo-frame">
+      <img src="assets/p11.jpg" alt="Page 11" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="photo-placeholder" style="display: none;">Add /assets/p11.jpg</div>
+    </div>
+    <h1>매일 많이 바쁜데도 you make time for me and listen to me and 나를 챙겨주고 하는게 나한테는 정말 큰 사랑처럼 느껴지고 그래서 니가 나한테 정말 소중해</h1>
+    <button class="btn" onclick="nextPage()">🧡</button>
+  </div>
+</div>
+
+<div class="page" id="page12">
+  <div class="content-wrapper">
+    <h1>well thats how i feel.....</h1>
+    <button class="btn" onclick="nextPage()">🧡</button>
+  </div>
+</div>
+
+<div class="page" id="page13">
+  <div class="content-wrapper">
+    <h1>soooooooo</h1>
+    <button class="btn" onclick="nextPage()">🧡</button>
+  </div>
+</div>
+
+<div class="page" id="pageFinal">
+  <div class="content-wrapper">
+    <h1>Alisha, will you be my Valentine?</h1>
+    <div class="question-buttons" id="questionContainer">
+      <button class="btn btn-yes" onclick="handleYes()">YES</button>
+      <button class="btn" id="noBtn" onclick="handleNoClick()">NO</button>
+    </div>
+    <div class="runaway-container-fullscreen" id="noRunawayContainer" style="display: none;">
+      <button class="btn btn-runaway" id="noRunawayBtn">NO</button>
+    </div>
+    <button class="btn btn-more" id="moreBtn" style="display: none;" onclick="goToVlog()">Wait, there is more</button>
+  </div>
+</div>
+
+<div class="page" id="pageVlog">
+  <div class="content-wrapper">
+    <a href="https://drive.google.com/drive/folders/135vPhCaHXFALjsJmQ12N8LCwJVsBk7YD?usp=sharing" target="_blank" class="btn" style="display: inline-block; text-decoration: none; margin-top: 3rem; opacity: 1; animation: buttonFadeIn 0.8s ease-in-out 1.8s forwards;">
+      🧡
+    </a>
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="card">
+    <button class="card-close" onclick="closeOverlay()">×</button>
+    <h2 id="overlayTitle">Good choice buddy 😌</h2>
+    <p id="overlayText"></p>
+  </div>
+</div>
+
+<script>
+let runawayActive = false;
+let runawayAnimationFrame = null;
+let noButtonClicked = false;
+
+function openGift() {
+  const giftBox = document.getElementById('giftBox');
+  const giftHearts = document.getElementById('giftHearts');
+  
+  if (!giftBox.classList.contains('opened')) {
+    giftBox.classList.add('opened');
+    
+    let heartCount = 0;
+    const maxHearts = 60;
+    
+    const heartInterval = setInterval(() => {
+      if (heartCount >= maxHearts) {
+        clearInterval(heartInterval);
+        return;
+      }
+      
+      const heart = document.createElement('div');
+      heart.className = 'gift-heart';
+      heart.textContent = '🧡';
+      
+      const angle = Math.random() * Math.PI * 2;
+      const distance = 300 + Math.random() * 500;
+      const burstX = Math.cos(angle) * distance;
+      const burstY = Math.sin(angle) * distance;
+      
+      heart.style.setProperty('--burst-x', burstX + 'px');
+      heart.style.setProperty('--burst-y', burstY + 'px');
+      
+      const rotateStart = Math.random() * 360;
+      const rotateEnd = rotateStart + (Math.random() - 0.5) * 720;
+      heart.style.setProperty('--rotate', rotateStart + 'deg');
+      heart.style.setProperty('--rotate-end', rotateEnd + 'deg');
+      
+      const size = 20 + Math.random() * 30;
+      heart.style.fontSize = size + 'px';
+      heart.style.animationDuration = (2 + Math.random() * 1.5) + 's';
+      
+      giftHearts.appendChild(heart);
+      heartCount++;
+    }, 75);
+    
+    setTimeout(() => {
+      clearInterval(heartInterval);
+      setTimeout(() => {
+        goToPage('page0b');
+      }, 1000);
+    }, 5000);
+  }
+}
+
+function nextPage() {
+  const pages = ['page0', 'page0b', 'page1', 'page2', 'page3', 'page4', 'page5', 'page6', 'page7', 'page8', 'page9', 'page10', 'page11', 'page12', 'page13', 'pageFinal', 'pageVlog'];
+  const currentPage = document.querySelector('.page.active');
+  const currentId = currentPage.id;
+  const currentIndex = pages.indexOf(currentId);
+  
+  if (currentIndex < pages.length - 1) {
+    goToPage(pages[currentIndex + 1]);
+  }
+}
+
+function goToPage(pageId) {
+  const currentPage = document.querySelector('.page.active');
+  const nextPage = document.getElementById(pageId);
+  
+  if (currentPage && nextPage) {
+    currentPage.classList.add('fade-out');
+    
+    setTimeout(() => {
+      currentPage.classList.remove('active', 'fade-out');
+      nextPage.classList.add('active');
+      
+      const buttons = nextPage.querySelectorAll('.btn');
+      buttons.forEach(btn => {
+        btn.style.animation = 'none';
+        void btn.offsetWidth;
+        btn.style.animation = '';
+      });
+    }, 1000);
+  }
+}
+
+function goToVlog() {
+  goToPage('pageVlog');
+}
+
+function backToFinal() {
+  goToPage('pageFinal');
+}
+
+function resetToStart() {
+  noButtonClicked = false;
+  runawayActive = false;
+  if (runawayAnimationFrame) {
+    cancelAnimationFrame(runawayAnimationFrame);
+  }
+  
+  const runawayContainer = document.getElementById('noRunawayContainer');
+  if (runawayContainer) runawayContainer.style.display = 'none';
+  
+  const normalNoBtn = document.getElementById('noBtn');
+  if (normalNoBtn) normalNoBtn.style.display = 'inline-block';
+  
+  const runawayBtn = document.getElementById('noRunawayBtn');
+  if (runawayBtn) runawayBtn.textContent = 'NO';
+  
+  const moreBtn = document.getElementById('moreBtn');
+  if (moreBtn) moreBtn.style.display = 'none';
+  
+  closeOverlay();
+  
+  const canvas = document.getElementById('confettiCanvas');
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  
+  goToPage('page0');
+}
+
+function initAcceleratingRunawayButton(buttonId) {
+  const button = document.getElementById(buttonId);
+  if (!button) return;
+  
+  let mouseX = 0;
+  let mouseY = 0;
+  let buttonX = window.innerWidth / 2;
+  let buttonY = window.innerHeight / 2;
+  let currentSpeed = 3;
+  let speedIncrement = 0.05;
+  let clickCount = 0;
+  
+  const updateMousePosition = (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+  };
+  
+  document.addEventListener('mousemove', updateMousePosition);
+  runawayActive = true;
+  
+  const animate = () => {
+    if (!runawayActive) return;
+    
+    const dx = mouseX - buttonX;
+    const dy = mouseY - buttonY;
+    const distance = Math.sqrt(dx * dx + dy * dy);
+    
+    const triggerDistance = 250;
+    
+    if (distance < triggerDistance) {
+      currentSpeed += speedIncrement;
+      
+      if (distance < 100) {
+        currentSpeed += speedIncrement * 3;
+      }
+      
+      let moveX = -dx;
+      let moveY = -dy;
+      const magnitude = Math.sqrt(moveX * moveX + moveY * moveY);
+      
+      if (magnitude > 0) {
+        moveX = (moveX / magnitude) * currentSpeed;
+        moveY = (moveY / magnitude) * currentSpeed;
+      }
+      
+      buttonX += moveX;
+      buttonY += moveY;
+      
+      const margin = 80;
+      buttonX = Math.max(margin, Math.min(window.innerWidth - margin, buttonX));
+      buttonY = Math.max(margin, Math.min(window.innerHeight - margin, buttonY));
+      
+      button.style.left = buttonX + 'px';
+      button.style.top = buttonY + 'px';
+      button.style.transform = 'translate(-50%, -50%)';
+    }
+    
+    runawayAnimationFrame = requestAnimationFrame(animate);
+  };
+  
+  animate();
+  
+  button.addEventListener('click', (e) => {
+    e.stopPropagation();
+    clickCount++;
+    
+    if (clickCount >= 4) {
+      button.textContent = 'YES';
+      button.style.background = '#000000';
+      runawayActive = false;
+      document.removeEventListener('mousemove', updateMousePosition);
+      if (runawayAnimationFrame) {
+        cancelAnimationFrame(runawayAnimationFrame);
+      }
+      
+      setTimeout(() => {
+        handleYes();
+        document.getElementById('noRunawayContainer').style.display = 'none';
+      }, 300);
+      return;
+    }
+    
+    if (clickCount === 1) {
+      document.getElementById('overlayTitle').textContent = 'pls pls pls pls pls think again pls pls pls pls';
+      document.getElementById('overlayText').textContent = '';
+      showOverlay();
+    } else if (clickCount === 2) {
+      document.getElementById('overlayTitle').textContent = 'pls pls pls pls pls think again pls pls pls pls';
+      document.getElementById('overlayText').textContent = 'I really want you to say yes 🥺';
+      showOverlay();
+    } else if (clickCount === 3) {
+      document.getElementById('overlayTitle').textContent = 'PLEASE PLEASE PLEASE 😭';
+      document.getElementById('overlayText').textContent = 'Just click YES buddy!!! One more click and I give up...';
+      showOverlay();
+    }
+    
+    currentSpeed += 8;
+  });
+}
+
+function handleNoClick() {
+  if (!noButtonClicked) {
+    noButtonClicked = true;
+    const noBtn = document.getElementById('noBtn');
+    const runawayContainer = document.getElementById('noRunawayContainer');
+    runawayContainer.style.display = 'block';
+    noBtn.style.display = 'none';
+    initAcceleratingRunawayButton('noRunawayBtn');
+  }
+}
+
+function handleYes() {
+  // Hide the YES and NO buttons
+  const questionContainer = document.getElementById('questionContainer');
+  if (questionContainer) questionContainer.style.display = 'none';
+  
+  createConfetti();
+  document.getElementById('overlayTitle').textContent = 'Good choice buddy 😌';
+  document.getElementById('overlayText').textContent = '';
+  showOverlay();
+  
+  setTimeout(() => {
+    closeOverlay();
+    document.getElementById('moreBtn').style.display = 'inline-block';
+  }, 2000);
+}
+
+function showOverlay() {
+  document.getElementById('overlay').classList.add('active');
+}
+
+function closeOverlay() {
+  document.getElementById('overlay').classList.remove('active');
+}
+
+document.getElementById('overlay').addEventListener('click', (e) => {
+  if (e.target === document.getElementById('overlay')) closeOverlay();
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeOverlay();
+  }
+  
+  if (e.key === 'Enter' || e.key === 'ArrowRight') {
+    const activePage = document.querySelector('.page.active');
+    if (!activePage) return;
+    
+    const nextBtn = activePage.querySelector('.btn:not(.btn-runaway)');
+    if (nextBtn && nextBtn.onclick) {
+      nextBtn.click();
+    }
+  }
+});
+
+function createConfetti() {
+  const canvas = document.getElementById('confettiCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  
+  const particles = [];
+  const colors = ['#ff6b35', '#ff8555', '#ffa07a', '#ff7f50', '#ff9966'];
+  
+  for (let i = 0; i < 150; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height - canvas.height,
+      size: Math.random() * 8 + 4,
+      speedY: Math.random() * 3 + 2,
+      speedX: Math.random() * 2 - 1,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      rotation: Math.random() * 360,
+      rotationSpeed: Math.random() * 5 - 2.5
+    });
+  }
+  
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    
+    particles.forEach((p, index) => {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rotation * Math.PI / 180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+      ctx.restore();
+      
+      p.y += p.speedY;
+      p.x += p.speedX;
+      p.rotation += p.rotationSpeed;
+      
+      if (p.y > canvas.height) {
+        particles.splice(index, 1);
+      }
+    });
+    
+    if (particles.length > 0) {
+      requestAnimationFrame(animate);
+    } else {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  }
+  
+  animate();
+}
+
+window.addEventListener('resize', () => {
+  const canvas = document.getElementById('confettiCanvas');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
