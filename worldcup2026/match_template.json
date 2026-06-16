@@ -1,0 +1,51 @@
+{
+  "_comment": "Template — copy and fill in for any World Cup 2026 fixture",
+  "home": {
+    "name": "TeamA",
+    "form": ["W", "W", "D", "L", "W"],
+    "goals_scored": 8,
+    "goals_conceded": 4,
+    "avg_possession": 54.0,
+    "shots_on_target_pg": 5.0,
+    "set_piece_threat": 7,
+    "key_injuries": ["Player X (hamstring)"],
+    "suspensions": [],
+    "squad_depth": 8,
+    "tournament_momentum": 8,
+    "rest_days": 7
+  },
+  "away": {
+    "name": "TeamB",
+    "form": ["L", "W", "W", "D", "W"],
+    "goals_scored": 6,
+    "goals_conceded": 5,
+    "avg_possession": 48.0,
+    "shots_on_target_pg": 4.2,
+    "set_piece_threat": 6,
+    "key_injuries": [],
+    "suspensions": ["Player Y (yellow card accumulation)"],
+    "squad_depth": 7,
+    "tournament_momentum": 6,
+    "rest_days": 7
+  },
+  "h2h": {
+    "home_wins": 5,
+    "draws": 3,
+    "away_wins": 2,
+    "recent_meetings": [
+      "TeamA 2-1 TeamB (2022)",
+      "TeamB 1-1 TeamA (2019)",
+      "TeamA 3-0 TeamB (2018 WC)"
+    ],
+    "last_meeting_year": 2022
+  },
+  "context": {
+    "altitude_impact": 0,
+    "climate_penalty": 0,
+    "rest_day_diff": 1,
+    "group_stage_pressure": "normal"
+  },
+  "wildcard": "Describe the one scenario that could flip the result.",
+  "bet_tip": "e.g. TeamA Win & Over 2.5 Goals @ 2.10",
+  "fantasy_pick": "e.g. Captain: Player X | Value differential: Player Z"
+}
